@@ -1,0 +1,26 @@
+\contentsline {section}{\numberline {1}Initial Paper-Topology Reproduction}{2}{section.1}%
+\contentsline {section}{\numberline {2}Network Topologies Under Simulation}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Required Topology 1: 802.11 Mobile}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Required Topology 2: 802.15.4 Mobile}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Bonus Topology: Hybrid Cross Transmission}{4}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Parameters Under Variation}{4}{section.3}%
+\contentsline {section}{\numberline {4}Modifications Made in the Simulator}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}TCP Variants}{4}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Automation and Plotting}{4}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Bonus Additions}{5}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Results With Graphs: Required Topologies}{5}{section.5}%
+\contentsline {subsection}{\numberline {5.1}802.11 Mobile: Node Sweep}{5}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}802.11 Mobile: Flow Sweep}{8}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}802.11 Mobile: PPS Sweep}{10}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}802.11 Mobile: Speed Sweep}{13}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}802.15.4 Mobile: Node Sweep}{15}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}802.15.4 Mobile: Flow Sweep}{18}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}802.15.4 Mobile: PPS Sweep}{20}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.8}802.15.4 Mobile: Speed Sweep}{23}{subsection.5.8}%
+\contentsline {section}{\numberline {6}Bonus Results}{25}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Bonus Hybrid Cross: Node Sweep}{25}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Bonus Hybrid Cross: Flow Sweep}{28}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Bonus Hybrid Cross: PPS Sweep}{33}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Bonus Hybrid Cross: Speed Sweep}{36}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Summary Findings}{38}{section.7}%
+\contentsline {section}{\numberline {8}Reflection and Discussion}{39}{section.8}%

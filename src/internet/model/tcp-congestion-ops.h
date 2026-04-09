@@ -240,6 +240,34 @@ class TcpNewReno : public TcpCongestionOps
     double m_betaEcn{0};  //!< Beta for New-Reno multiplicative decrease with ABE
 };
 
+
+class TcpModifiedNewReno : public TcpNewReno
+{
+public:
+  static TypeId GetTypeId (void);
+
+  TcpModifiedNewReno ();
+  TcpModifiedNewReno (const TcpModifiedNewReno& sock);
+  virtual ~TcpModifiedNewReno ();
+
+  virtual std::string GetName () const override;
+
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb,
+                          uint32_t segmentsAcked,
+                          const Time& rtt) override;
+
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> state,
+                                uint32_t bytesInFlight) override;
+
+  virtual Ptr<TcpCongestionOps> Fork () override;
+
+private:
+  std::vector<double> m_rttSamples;
+  double m_rttSum;
+  uint32_t m_rttCount;
+};
+
+
 } // namespace ns3
 
 #endif // TCPCONGESTIONOPS_H

@@ -1,0 +1,131 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{amsmath}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+
+% ---------------------------
+% EDIT THESE AFTER RUNS END
+% ---------------------------
+\newcommand{\VOneDir}{../results/wireless-v1-full-20260407-225725}
+\newcommand{\BonusDir}{../results/bonus-hybrid-full-20260408-000941}
+
+\newcommand{\CourseName}{CSE 322: Computer Networks Sessional}
+\newcommand{\ReportTitle}{TCP Variant Evaluation in Mobile Wireless Networks (Checklist Report)}
+\newcommand{\AuthorName}{Arian Mahtab Chowdhury}
+\newcommand{\StudentID}{2105106}
+\newcommand{\SubmissionDate}{\today}
+
+% Safe image include: compiles even if a plot is not yet generated.
+\newcommand{\SafePlot}[3][0.88\linewidth]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{%
+      \includegraphics[width=#1]{#2}
+    }{%
+      \fbox{\parbox{0.92\linewidth}{\centering Missing plot file:\\ \texttt{#2}}}
+    }
+    \caption{#3}
+  \end{figure}
+}
+
+\title{\vspace{-1.2cm}\textbf{\ReportTitle}}
+\author{\AuthorName\\\StudentID\\\CourseName}
+\date{\SubmissionDate}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Initial Paper-Topology Reproduction}
+Before running the full checklist sweeps, we implemented and validated the baseline topology inspired by the paper and compared the three TCP variants (NewReno, EnewReno, Modified EnewReno) on the same setup. The following plots summarize that initial reproduction stage and guided later parameterized experiments.
+
+\SafePlot{../Figure2-Throughput.png}{Paper-topology reproduction: Throughput vs simulation time}
+\SafePlot{../Figure3-Cwnd.png}{Paper-topology reproduction: Congestion window behavior vs simulation time}
+\SafePlot{../Figure4-Delay.png}{Paper-topology reproduction: End-to-end delay vs simulation time}
+\SafePlot{../Figure5-Loss.png}{Paper-topology reproduction: Packet loss trend vs simulation time}
+
+\section{Network Topologies Under Simulation}
+\subsection{Required Topology 1: 802.11 Mobile}
+This setup evaluates TCP variant behavior in a mobile Wi-Fi environment. Nodes move with configured speed values and communicate over IEEE 802.11 links. TCP variants under comparison: NewReno, EnewReno, and Modified EnewReno.
+
+\subsection{Required Topology 2: 802.15.4 Mobile}
+This setup evaluates the same TCP variants over mobile IEEE 802.15.4 based communication path (with corresponding stack support). The same traffic model and parameter sweeps are applied for comparability.
+
+\subsection{Bonus Topology: Hybrid Cross Transmission}
+The bonus experiment uses cross transmission between different node types: wired senders communicate through gateway/AP to mobile wireless receivers. This matches the bonus example in the checklist and stresses end-to-end behavior across heterogeneous links.
+
+\section{Parameters Under Variation}
+The following variations are used according to the checklist:
+\begin{itemize}[leftmargin=1.2cm]
+    \item Number of nodes: 20, 40, 60, 80, 100
+    \item Number of flows: 10, 20, 30, 40, 50
+    \item Packets per second: 100, 200, 300, 400, 500
+    \item Node speed (mobile cases): 5, 10, 15, 20, 25 m/s
+\end{itemize}
+
+Measured metrics in all required cases:
+\begin{itemize}[leftmargin=1.2cm]
+    \item Network throughput
+    \item End-to-end delay
+    \item Packet delivery ratio (PDR)
+    \item Packet drop ratio
+    \item Energy consumption (wireless nodes)
+\end{itemize}
+
+\section{Modifications Made in the Simulator}
+\subsection{TCP Variants}
+\begin{itemize}[leftmargin=1.2cm]
+    \item Baseline: NewReno
+    \item Implemented/used variant: EnewReno
+    \item Implemented/used variant: Modified EnewReno
+\end{itemize}
+
+\subsection{Automation and Plotting}
+\begin{itemize}[leftmargin=1.2cm]
+    \item Automated parameter sweeps for required scenarios
+    \item CSV-based metric collection per run
+    \item Automatic graph generation for each sweep and metric
+\end{itemize}
+
+\subsection{Bonus Additions}
+\begin{itemize}[leftmargin=1.2cm]
+    \item Hybrid wired-to-wireless cross-transmission topology
+    \item Extra metric: Jain fairness index
+    \item Per-flow throughput analysis and plots
+\end{itemize}
+
+\section{Results With Graphs: Required Topologies}
+\input{figures_required.tex}
+
+\section{Bonus Results}
+\input{figures_bonus.tex}
+
+\section{Summary Findings}
+\begin{itemize}[leftmargin=1.2cm]
+    \item Across required mobile scenarios, the three TCP variants are compared under identical sweep conditions.
+    \item Throughput, delay, PDR, drop ratio, and energy trends across nodes/flows/pps/speed are presented.
+    \item In heavier-load settings, variant-level differences become more observable than in light-load settings.
+    \item Bonus hybrid cross-transmission confirms behavior in heterogeneous path conditions and adds fairness/per-flow insight.
+\end{itemize}
+
+\section{Reflection and Discussion}
+\begin{itemize}[leftmargin=1.2cm]
+    \item Experimental outcomes depend strongly on topology stress level and mobility-induced link dynamics.
+    \item Cases with weak congestion pressure may show small differences between variants; this is expected and should be interpreted carefully.
+    \item Additional realism (e.g., controlled error models and bottleneck tuning) can improve discrimination without changing algorithm logic.
+    \item The implementation process highlighted the need for stable measurement methodology, reproducible sweeps, and clear reporting.
+\end{itemize}
+
+
+\end{document}

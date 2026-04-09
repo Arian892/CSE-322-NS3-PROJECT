@@ -1,0 +1,2 @@
+Variant,Nodes,FlowsRequested,FlowsUsed,Pps,Speed,SimTime,ThroughputKbps,DelayMs,PDR,DropRatio,EnergyJ,Fairness
+TcpNewReno,20,10,10,100,5,6,1614.59,131.559,0.944152,0.0558483,57.0089,0.64977
